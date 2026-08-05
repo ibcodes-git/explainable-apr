@@ -1,7 +1,7 @@
 """
 Global configuration for the project.
 
-This file contains all configurable parameters used throughout the project. It is recommended to modify these parameters as needed to suit your specific use case.
+This file contains all configurable parameters used throughout the project. It is recommended to modify these parameters as needed to suit specific use case.
 """
 
 from pathlib import Path
@@ -39,3 +39,19 @@ SAVE_RESULTS = True
 SAVE_LOGS = True
 
 VERBOSE = True
+
+def create_project_directories() -> None:
+    """Create directories required by the project."""
+
+    directories = [
+        RAW_DATA_DIR,
+        PROCESSED_DATA_DIR,
+        RESULTS_DIR,
+        PATCH_DIR,
+        EXPLANATION_DIR,
+        METRICS_DIR,
+        LOG_DIR,
+    ]
+
+    for directory in directories:
+        directory.mkdir(parents=True, exist_ok=True)
