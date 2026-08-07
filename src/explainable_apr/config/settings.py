@@ -24,11 +24,13 @@ PROMPT_DIR = PROJECT_ROOT / "src" / "explainable_apr" / "prompts"
 
 # Model Configuration
 
-MODEL_NAME = "qwen2.5-coder"
+MODEL_ID = "Qwen/Qwen2.5-Coder-7B-Instruct"
+MODEL_BACKEND = "mock"  # Options: "mock", "openai", "qwen"
 
 TEMPERATURE = 0.2
+MAX_NEW_TOKENS = 1024
+TOP_P = 0.95
 
-MAX_TOKENS = 1024
 
 # Experiment Configuration
 
