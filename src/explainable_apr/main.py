@@ -7,7 +7,7 @@ from explainable_apr.config.settings import (
     MODEL_ID,
     create_project_directories,
 )
-from explainable_apr.llm import LLMClient, MockBackend
+from explainable_apr.llm import LLMClient, MockBackend, QwenBackend
 from explainable_apr.utils.logger import setup_logger
 
 
@@ -21,7 +21,13 @@ def main() -> None:
     logger.info("Configured model: %s", MODEL_ID)
     logger.info("Configured backend: %s", MODEL_BACKEND)
 
-    backend = MockBackend()
+    if MODEL_BACKEND == "mock":
+        backend = MockBackend()
+    elif MODEL_BACKEND == "qwen":
+        backend = QwenBackend()
+    else:
+        raise ValueError(f"Unsupported MODEL_BACKEND: {MODEL_BACKEND}")
+    
     client = LLMClient(backend)
 
     response = client.generate(
