@@ -25,7 +25,7 @@ PROMPT_DIR = PROJECT_ROOT / "src" / "explainable_apr" / "prompts"
 # Model Configuration
 
 MODEL_ID = "Qwen/Qwen2.5-Coder-7B-Instruct"
-MODEL_BACKEND = "mock"  # Options: "mock", "openai", "qwen"
+MODEL_BACKEND = "qwen"  # Options: "mock", "openai", "qwen"
 
 TEMPERATURE = 0.2
 MAX_NEW_TOKENS = 1024

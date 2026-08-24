@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 results/logs/*.log
+qwen_inference_*.out
+qwen_inference_*.err
+qwen_test_*.out
+qwen_test_*.err
