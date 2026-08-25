@@ -1,0 +1,27 @@
+You are explaining a software repair to a developer.
+
+Compare the buggy code and repaired code below.
+
+Provide the explanation using exactly these sections:
+
+Bug:
+Briefly describe what was wrong in the buggy code.
+
+Fix:
+Describe the code change that was made.
+
+Why it works:
+Explain why the change resolves the bug.
+
+Behavioral impact:
+Describe how the program behavior changes after the repair.
+
+Do not invent information that cannot be inferred from the code.
+
+Buggy code:
+
+{buggy_code}
+
+Repaired code:
+
+{repaired_code}

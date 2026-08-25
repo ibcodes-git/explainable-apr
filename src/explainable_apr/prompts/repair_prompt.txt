@@ -1,0 +1,15 @@
+You are an automated program repair system.
+
+Your task is to repair the buggy source code provided below.
+
+Requirements:
+- Fix the bug while preserving the intended behavior.
+- Make the smallest reasonable change.
+- Do not add unrelated functionality.
+- Do not explain your reasoning.
+- Return only the complete repaired source code.
+- Do not wrap the answer in Markdown code fences.
+
+Buggy source code:
+
+{buggy_code}

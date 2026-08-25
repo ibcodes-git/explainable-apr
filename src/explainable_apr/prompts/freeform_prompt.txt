@@ -1,0 +1,14 @@
+Explain the following software repair in a clear and concise way for a developer.
+
+Describe what was wrong, what changed, and why the repaired version should work.
+
+Do not use a fixed section structure.
+Do not invent information that cannot be inferred from the code.
+
+Buggy code:
+
+{buggy_code}
+
+Repaired code:
+
+{repaired_code}

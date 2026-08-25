@@ -1,0 +1,14 @@
+Analyze the software repair below step by step.
+
+Explain how the buggy code behaves, identify the defect, describe the repair, and explain why the repaired version should behave correctly.
+
+Present the analysis clearly for a software developer.
+Do not invent information that cannot be inferred from the code.
+
+Buggy code:
+
+{buggy_code}
+
+Repaired code:
+
+{repaired_code}
