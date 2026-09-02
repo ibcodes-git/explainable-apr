@@ -10,3 +10,7 @@ qwen_test_*.out
 qwen_test_*.err
 repair_test_*.out
 repair_test_*.err
+
+real_experiment_*.out
+real_experiment_*.err
+results/*.json
