@@ -14,3 +14,4 @@ repair_test_*.err
 real_experiment_*.out
 real_experiment_*.err
 results/*.json
+data/raw/QuixBugs/
