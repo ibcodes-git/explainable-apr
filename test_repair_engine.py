@@ -1,20 +1,27 @@
-from explainable_apr.llm import LLMClient, QwenBackend
+from explainable_apr.llm.client import LLMClient
+from explainable_apr.llm.mock_backend import MockBackend
 from explainable_apr.repair.repair_engine import RepairEngine
 
 
-buggy_code = """
-def add(a, b):
+def main():
+    buggy_code = """def add(a, b):
     return a - b
 """
 
-backend = QwenBackend()
-client = LLMClient(backend)
-repair_engine = RepairEngine(client)
+    client = LLMClient(backend=MockBackend())
+    repair_engine = RepairEngine(client)
 
-prompt = repair_engine.build_prompt(buggy_code)
+    prompt = repair_engine.build_prompt(buggy_code)
 
-print("=== GENERATED REPAIR PROMPT ===")
-print(prompt)
+    assert "def add(a, b)" in prompt
 
-print("\n=== MODEL RESPONSE ===")
-print(repair_engine.generate_repair(buggy_code))
+    response = repair_engine.generate_repair(buggy_code)
+
+    assert isinstance(response, str)
+    assert response
+
+    print("RepairEngine mock test passed.")
+
+
+if __name__ == "__main__":
+    main()

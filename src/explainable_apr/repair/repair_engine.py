@@ -8,6 +8,7 @@ to the configured language-model client.
 
 from explainable_apr.config.settings import PROMPT_DIR
 from explainable_apr.llm.client import LLMClient
+from explainable_apr.repair.output_parser import clean_repaired_code
 
 
 class RepairEngine:
@@ -89,4 +90,4 @@ class RepairEngine:
         if not repaired_code:
             raise ValueError("The model returned an empty repair.")
 
-        return repaired_code
+        return clean_repaired_code(repaired_code)
