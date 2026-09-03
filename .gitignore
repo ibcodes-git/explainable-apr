@@ -15,3 +15,5 @@ real_experiment_*.out
 real_experiment_*.err
 results/*.json
 data/raw/QuixBugs/
+quixbugs_experiment_*.out
+quixbugs_experiment_*.err
