@@ -1,6 +1,8 @@
+import json
 from pathlib import Path
 
 from explainable_apr.datasets.dataset_loader import DatasetLoader
+from explainable_apr.evaluation.repair_validator import RepairValidator
 from explainable_apr.experiment_runner import ExperimentRunner
 from explainable_apr.explanation.explanation_engine import ExplanationEngine
 from explainable_apr.llm.client import LLMClient
@@ -39,8 +41,35 @@ def main():
         },
     )
 
+    with output_path.open("r", encoding="utf-8") as file:
+        result = json.load(file)
+
+    validator = RepairValidator(dataset_root)
+
+    validation = validator.validate_quixbugs(
+        bug_id=example["bug_id"],
+        repaired_code=result["repaired_code"],
+    )
+
+    result["validation"] = validation
+
+    with output_path.open("w", encoding="utf-8") as file:
+        json.dump(
+            result,
+            file,
+            indent=2,
+            ensure_ascii=False,
+        )
+
     print("Experiment completed successfully.")
     print(f"Result saved to: {output_path}")
+    print()
+
+    print("=== VALIDATION RESULT ===")
+    print("Tests passed:", validation["tests_passed"])
+    print("Tests failed:", validation["tests_failed"])
+    print("Errors:", validation["tests_errors"])
+    print("Repair correct:", validation["test_success"])
 
     print()
     print("Reference implementation:")
