@@ -27,6 +27,7 @@ class ResultWriter:
         buggy_code: str,
         repaired_code: str,
         explanations: Dict[str, str],
+        validation: Dict[str, Any] | None = None,
         metadata: Dict[str, Any] | None = None,
     ) -> Dict[str, Any]:
         """Build a structured APR experiment result."""
@@ -59,6 +60,9 @@ class ResultWriter:
                 "random_seed": RANDOM_SEED,
             },
         }
+
+        if validation is not None:
+            result["validation"] = validation
 
         if metadata:
             result["metadata"] = metadata
@@ -100,6 +104,7 @@ class ResultWriter:
         buggy_code: str,
         repaired_code: str,
         explanations: Dict[str, str],
+        validation: Dict[str, Any] | None = None,
         metadata: Dict[str, Any] | None = None,
     ) -> Path:
         """Build and persist an APR experiment result."""
@@ -109,6 +114,7 @@ class ResultWriter:
             buggy_code=buggy_code,
             repaired_code=repaired_code,
             explanations=explanations,
+            validation=validation,
             metadata=metadata,
         )
 
