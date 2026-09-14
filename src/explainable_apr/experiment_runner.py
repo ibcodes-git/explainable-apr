@@ -5,6 +5,7 @@ from explainable_apr.repair.repair_engine import RepairEngine
 from explainable_apr.explanation.explanation_engine import ExplanationEngine
 from explainable_apr.evaluation.repair_validator import RepairValidator
 from explainable_apr.utils.result_writer import ResultWriter
+from explainable_apr.evaluation.faithfulness import FaithfulnessEvaluator
 
 
 class ExperimentRunner:
@@ -16,11 +17,13 @@ class ExperimentRunner:
         explanation_engine: ExplanationEngine,
         result_writer: ResultWriter,
         validator: RepairValidator | None = None,
+        faithfulness_evaluator: FaithfulnessEvaluator | None = None,
     ):
         self.repair_engine = repair_engine
         self.explanation_engine = explanation_engine
         self.result_writer = result_writer
         self.validator = validator
+        self.faithfulness_evaluator = faithfulness_evaluator
 
     def run(
         self,
@@ -57,6 +60,18 @@ class ExperimentRunner:
             repaired_code=repaired_code,
         )
 
+        faithfulness = None
+
+        if self.faithfulness_evaluator is not None:
+            faithfulness = {
+                method: self.faithfulness_evaluator.evaluate(
+                    buggy_code=buggy_code,
+                    repaired_code=repaired_code,
+                    explanation=explanation,
+                )
+                for method, explanation in explanations.items()
+          }
+
         experiment_metadata = dict(metadata or {})
 
         experiment_metadata["runtime_backend"] = (
@@ -70,4 +85,5 @@ class ExperimentRunner:
             explanations=explanations,
             validation=validation,
             metadata=experiment_metadata,
+            faithfulness=faithfulness,
         )

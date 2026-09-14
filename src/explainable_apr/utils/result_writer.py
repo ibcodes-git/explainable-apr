@@ -29,6 +29,7 @@ class ResultWriter:
         explanations: Dict[str, str],
         validation: Dict[str, Any] | None = None,
         metadata: Dict[str, Any] | None = None,
+        faithfulness: Dict[str, Any] | None = None,
     ) -> Dict[str, Any]:
         """Build a structured APR experiment result."""
 
@@ -66,6 +67,9 @@ class ResultWriter:
 
         if metadata:
             result["metadata"] = metadata
+
+        if faithfulness is not None:
+            result["faithfulness"] = faithfulness
 
         return result
 
@@ -106,6 +110,7 @@ class ResultWriter:
         explanations: Dict[str, str],
         validation: Dict[str, Any] | None = None,
         metadata: Dict[str, Any] | None = None,
+        faithfulness: Dict[str, Any] | None = None,
     ) -> Path:
         """Build and persist an APR experiment result."""
 
@@ -116,6 +121,7 @@ class ResultWriter:
             explanations=explanations,
             validation=validation,
             metadata=metadata,
+            faithfulness=faithfulness,
         )
 
         return self.save_result(result)
