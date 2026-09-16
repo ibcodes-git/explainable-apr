@@ -1,10 +1,11 @@
+import ast
 import difflib
 import re
 from typing import Any, Dict, List
 
 
 class FaithfulnessEvaluator:
-    """Evaluate explanation alignment with the observed code repair."""
+    """Evaluate explanation alignment with the observed functional repair."""
 
     def evaluate(
         self,
@@ -12,7 +13,7 @@ class FaithfulnessEvaluator:
         repaired_code: str,
         explanation: str,
     ) -> Dict[str, Any]:
-        """Evaluate whether an explanation references the actual patch."""
+        """Evaluate whether an explanation references the functional patch."""
 
         if not buggy_code or not buggy_code.strip():
             raise ValueError("buggy_code must not be empty")
@@ -23,20 +24,35 @@ class FaithfulnessEvaluator:
         if not explanation or not explanation.strip():
             raise ValueError("explanation must not be empty")
 
+        buggy_source = self._remove_documentation_strings(buggy_code)
+        repaired_source = self._remove_documentation_strings(repaired_code)
+
         changed_lines = self._extract_changed_lines(
-            buggy_code,
-            repaired_code,
+            buggy_source,
+            repaired_source,
         )
+
+        normalized_explanation = self._normalize_text(explanation)
 
         referenced_lines = []
 
-        for changed_line in changed_lines:
-            normalized_line = self._normalize_text(changed_line)
+        for line in changed_lines:
+            normalized_line = self._normalize_text(line)
 
-            if normalized_line and normalized_line in self._normalize_text(
-                explanation
+            if not normalized_line:
+                continue
+
+            if normalized_line in normalized_explanation:
+                referenced_lines.append(line)
+                continue
+
+            code_fragment = self._extract_code_fragment(line)
+
+            if (
+                    code_fragment
+                    and code_fragment in normalized_explanation
             ):
-                referenced_lines.append(changed_line)
+                    referenced_lines.append(line)
 
         if changed_lines:
             patch_reference_score = (
@@ -54,11 +70,69 @@ class FaithfulnessEvaluator:
         }
 
     @staticmethod
+    def _remove_documentation_strings(source_code: str) -> str:
+        """Remove standalone string-expression documentation blocks."""
+
+        try:
+            tree = ast.parse(source_code)
+        except SyntaxError:
+            return source_code
+
+        lines = source_code.splitlines()
+
+        ranges_to_remove = []
+
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.Expr)
+                and isinstance(node.value, ast.Constant)
+                and isinstance(node.value.value, str)
+            ):
+                start = node.lineno - 1
+                end = node.end_lineno
+                ranges_to_remove.append((start, end))
+
+        if not ranges_to_remove:
+            return source_code
+
+        lines_to_remove = set()
+
+        for start, end in ranges_to_remove:
+            lines_to_remove.update(range(start, end))
+
+        remaining_lines = [
+            line
+            for index, line in enumerate(lines)
+            if index not in lines_to_remove
+        ]
+
+        return "\n".join(remaining_lines)
+
+    @staticmethod
+    def _extract_code_fragment(line: str) -> str:
+        """Extract the main code expression from a changed source line."""
+
+        normalized_line = line.strip()
+
+        prefixes = (
+            "return ",
+            "raise ",
+            "yield ",
+            "assert ",
+        )
+
+        for prefix in prefixes:
+            if normalized_line.lower().startswith(prefix):
+                return normalized_line[len(prefix):].strip().lower()
+
+        return normalized_line.lower()
+
+    @staticmethod
     def _extract_changed_lines(
         buggy_code: str,
         repaired_code: str,
     ) -> List[str]:
-        """Extract non-empty lines that differ between the two versions."""
+        """Extract non-empty lines that differ between two versions."""
 
         buggy_lines = buggy_code.splitlines()
         repaired_lines = repaired_code.splitlines()
