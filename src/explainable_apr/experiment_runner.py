@@ -8,6 +8,9 @@ from explainable_apr.utils.result_writer import ResultWriter
 from explainable_apr.evaluation.faithfulness import FaithfulnessEvaluator
 
 
+MAX_VALIDATION_FIELD_CHARS = 4000
+
+
 class ExperimentRunner:
     """Run one complete explainable APR experiment."""
 
@@ -50,9 +53,11 @@ class ExperimentRunner:
                     "benchmark_bug_id is required when a validator is provided"
                 )
 
-            validation = self.validator.validate_quixbugs(
-                bug_id=benchmark_bug_id,
-                repaired_code=repaired_code,
+            validation = self._truncate_validation(
+                self.validator.validate_quixbugs(
+                    bug_id=benchmark_bug_id,
+                    repaired_code=repaired_code,
+                )
             )
 
         explanations = self.explanation_engine.generate_all_explanations(
@@ -70,7 +75,7 @@ class ExperimentRunner:
                     explanation=explanation,
                 )
                 for method, explanation in explanations.items()
-          }
+            }
 
         experiment_metadata = dict(metadata or {})
 
@@ -87,3 +92,33 @@ class ExperimentRunner:
             metadata=experiment_metadata,
             faithfulness=faithfulness,
         )
+
+    @staticmethod
+    def _truncate_validation(
+        validation: Dict[str, Any] | None,
+    ) -> Dict[str, Any] | None:
+        """Cap stdout/stderr length before persisting to JSON.
+
+        pytest prints full assertion diffs on failure. For bugs with large
+        inputs (e.g. mergesort), this produces multi-megabyte stdout that
+        is not useful in the persisted result and bloats the results dir.
+        """
+        if not validation:
+            return validation
+
+        truncated = dict(validation)
+
+        for field in ("stdout", "stderr"):
+            value = truncated.get(field)
+
+            if (
+                isinstance(value, str)
+                and len(value) > MAX_VALIDATION_FIELD_CHARS
+            ):
+                original_len = len(value)
+                truncated[field] = (
+                    value[:MAX_VALIDATION_FIELD_CHARS]
+                    + f"\n...[truncated from {original_len} chars]"
+                )
+
+        return truncated
