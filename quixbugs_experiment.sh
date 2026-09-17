@@ -1,12 +1,11 @@
 #!/bin/bash
-#SBATCH --job-name=quix-gcd
+#SBATCH --job-name=quixbugs-pilot
 #SBATCH --account=project_2020107
-#SBATCH --partition=gputest
-#SBATCH --time=00:15:00
+#SBATCH --partition=gpuinteractive
+#SBATCH --time=02:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=32768
 #SBATCH --gres=gpu:gh200:1
 #SBATCH --output=quixbugs_experiment_%j.out
 #SBATCH --error=quixbugs_experiment_%j.err
