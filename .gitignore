@@ -17,3 +17,5 @@ results/*.json
 data/raw/QuixBugs/
 quixbugs_experiment_*.out
 quixbugs_experiment_*.err
+results/*.csv
+results_pilot20/
