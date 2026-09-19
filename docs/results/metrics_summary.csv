@@ -1,0 +1,4 @@
+strategy,n,patch_reference_mean,patch_reference_std,code_token_overlap_mean,code_token_overlap_std
+structured,40,0.4604,0.4038,0.831,0.27
+freeform,40,0.5078,0.4304,0.9066,0.1871
+cot,40,0.6686,0.2956,0.9637,0.0969

@@ -2,7 +2,7 @@
 #SBATCH --job-name=quixbugs-pilot
 #SBATCH --account=project_2020107
 #SBATCH --partition=gpuinteractive
-#SBATCH --time=02:00:00
+#SBATCH --time=03:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
