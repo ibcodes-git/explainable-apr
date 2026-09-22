@@ -1,0 +1,25 @@
+Q1. How many years of programming experience do you have?
+[ ] Less than 1
+[ ] 1-3
+[ ] 3-5
+[ ] 5-10
+[ ] 10+
+
+Q2. What is your primary programming language?
+[ ] Python
+[ ] Java
+[ ] JavaScript / TypeScript
+[ ] C / C++
+[ ] Other: ____________________
+
+Q3. How familiar are you with automated program repair (APR)?
+[ ] Never heard of it
+[ ] Heard of it
+[ ] Used it
+[ ] Work or research in it
+
+Q4. How often do you use LLM-based coding assistants (Copilot, ChatGPT, etc.)?
+[ ] Never
+[ ] Rarely
+[ ] Weekly
+[ ] Daily

@@ -1,0 +1,65 @@
+======================================================
+BUG 1 — gcd
+======================================================
+Question: Which of the following best describes what the repair changed?
+
+Options (correct is FIRST):
+  1. The repair changes the order of arguments in a recursive call.
+  2. The repair changes the base case of the recursion.
+  3. The repair changes the function's return value in the base case.
+  4. The repair adds a new helper function.
+
+======================================================
+BUG 2 — flatten
+======================================================
+Question: Which of the following best describes what the repair changed?
+
+Options (correct is FIRST):
+  1. The repair stops calling the flatten function on non-list elements.
+  2. The repair changes how nested lists are iterated.
+  3. The repair changes the order of yielded elements.
+  4. The repair adds a check for empty lists.
+
+======================================================
+BUG 3 — hanoi
+======================================================
+Question: Which of the following best describes what the repair changed?
+
+Options (correct is FIRST):
+  1. The repair changes which peg a disk is recorded as moving to.
+  2. The repair changes the order in which subproblems are solved.
+  3. The repair changes the base case of the recursion.
+  4. The repair adds a new parameter to the function.
+
+======================================================
+BUG 4 — to_base
+======================================================
+Question: Which of the following best describes what the repair changed?
+
+Options (correct is FIRST):
+  1. The repair changes the order in which characters are added to the result string.
+  2. The repair changes how the digit is computed from the remainder.
+  3. The repair changes the loop termination condition.
+  4. The repair adds an edge case for zero.
+
+======================================================
+BUG 5 — knapsack
+======================================================
+Question: Which of the following best describes what the repair changed?
+
+Options (correct is FIRST):
+  1. The repair changes the direction of the inner loop over capacities and simplifies the memoization table.
+  2. The repair changes the order in which items are processed.
+  3. The repair adds an edge case for zero capacity.
+  4. The repair changes how item weights are stored.
+
+======================================================
+BUG 6 — shortest_paths
+======================================================
+Question: Which of the following best describes what the repair changed?
+
+Options (correct is FIRST):
+  1. The repair changes which variable is updated during edge relaxation.
+  2. The repair changes how the distance table is initialized.
+  3. The repair changes the number of outer loop iterations.
+  4. The repair adds a check for negative-weight cycles.
