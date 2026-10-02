@@ -1,0 +1,14 @@
+About this study
+
+You will now see 6 examples of code repairs suggested by an AI coding assistant.
+
+For each example, imagine you are reviewing the assistant's proposed fix before deciding whether to accept it into your codebase.
+
+Each example shows:
+- The original (buggy) function
+- The AI's proposed repair
+- The AI's explanation of what it changed and why
+
+Your task is to rate the explanation - not the code - on how understandable, useful, and trustworthy it is.
+
+These examples come from real bugs in a benchmark used by program-repair researchers. In practice, an AI coding assistant would explain its fix like this and you as the developer would decide whether to trust it.

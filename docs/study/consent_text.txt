@@ -1,29 +1,11 @@
 Developer study: Understanding LLM-generated code repair explanations
 
-You are invited to participate in a Master's thesis study at LUT University. The study investigates how software developers understand and evaluate natural-language explanations that accompany automatically generated code fixes.
+Ishwor Basyal, Master's thesis, LUT University
+Supervisor: Assistant Professor Prabhat Kumar — Prabhat.Kumar@lut.fi
+            Associate Professor Dominik Siemon — Dominik.Siemon@lut.fi
 
-WHAT YOU WILL DO
-You will read 6 short code repair examples. Each example shows a buggy function, a repaired version of that function, and a natural-language explanation of the repair. After reading each example, you will answer 8 rating questions and 1 multiple-choice question. At the end, you will compare three explanation styles side by side and answer two open-ended questions.
+You will review 6 short code repair examples suggested by an AI coding assistant and answer rating questions about them. Estimated time: 10–12 minutes.
 
-Estimated time: 15–20 minutes.
+Participation is voluntary and anonymous. No names, emails, or IP addresses are collected. Data is stored on LUT systems and deleted after thesis examination.
 
-VOLUNTARY PARTICIPATION
-Participation is entirely voluntary. You may skip any question (except the mandatory rating items) or close the form at any time without penalty or explanation.
-
-DATA AND PRIVACY
-- Your responses are anonymous. No names, email addresses, IP addresses, or other direct identifiers are collected.
-- Background questions ask only about programming experience and familiarity with LLM tools, at an aggregate level.
-- Data will be stored on LUT-approved systems and deleted after the thesis has been examined.
-- Results will be reported only in aggregate form.
-
-CONTACT
-Ishwor Basyal, Master's student, LUT University - Ishwor.Basyal@student.lut.fi
-Supervisor: Assistant Professor Prabhat Kumar - Prabhat.Kumar@lut.fi
-            Associate Professor Dominik Siemon - Dominik.Siemon@lut.fi
-
-CONSENT
-By selecting "I consent" and continuing, you confirm that:
-- You have read and understood the information above.
-- You participate voluntarily and may withdraw at any time.
-- You are 18 years of age or older.
-- You consent to the anonymous use of your responses in this thesis.
+By continuing, you confirm you are 18+, have read the above and consent to participate.

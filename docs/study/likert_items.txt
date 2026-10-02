@@ -1,10 +1,7 @@
-Scale: 1 = Strongly disagree, 2 = Disagree, 3 = Somewhat disagree, 4 = Neutral, 5 = Somewhat agree, 6 = Agree, 7 = Strongly agree.
+Scale: 1 = Strongly disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly agree.
 
 L1. The explanation was easy to understand.
-L2. The explanation was clearly written.
-L3. I could follow the explanation without extra context.
-L4. The explanation helped me understand what the fix does.
-L5. The explanation would help me decide whether to accept this repair.
-L6. The explanation accurately describes the change made to the code.
-L7. I would trust this repair in a real codebase.
-L8. I would accept this repair as it is.
+L2. The explanation helped me understand what the fix does.
+L3. The explanation would help me decide whether to accept this repair.
+L4. The explanation accurately describes the changes made to the code.
+L5. I would trust this repair in a real codebase.
