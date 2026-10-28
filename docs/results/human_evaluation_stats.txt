@@ -1,0 +1,47 @@
+=== DESCRIPTIVE STATISTICS (Median [IQR]) ===
+
+--- L1_Understandability ---
+S: 4.00 [4.00 - 4.88]
+F: 4.00 [3.50 - 4.50]
+C: 4.00 [3.50 - 4.88]
+
+--- Usefulness ---
+S: 4.00 [3.56 - 4.50]
+F: 4.00 [3.50 - 4.19]
+C: 4.00 [3.75 - 4.38]
+
+--- L4_Faithfulness ---
+S: 4.50 [4.00 - 4.50]
+F: 4.00 [3.12 - 4.50]
+C: 4.00 [3.50 - 4.50]
+
+--- L5_Trust ---
+S: 3.50 [2.62 - 4.00]
+F: 3.25 [2.62 - 4.00]
+C: 3.50 [3.00 - 4.00]
+
+--- MCQ ---
+S: 1.00 [0.50 - 1.00]
+F: 0.50 [0.50 - 1.00]
+C: 0.75 [0.50 - 1.00]
+
+=== INFERENTIAL STATISTICS ===
+
+--- L1_Understandability (n=18) ---
+Friedman chi-square = 5.489, p = 0.0643, Kendall's W = 0.152
+
+--- Usefulness (n=18) ---
+Friedman chi-square = 3.647, p = 0.1615, Kendall's W = 0.101
+
+--- L4_Faithfulness (n=18) ---
+Friedman chi-square = 5.522, p = 0.0632, Kendall's W = 0.153
+
+--- L5_Trust (n=18) ---
+Friedman chi-square = 0.950, p = 0.6219, Kendall's W = 0.026
+
+--- MCQ (n=18) ---
+Cochran's Q = 2.333, p = 0.3114
+
+--- Final Preference (1=Structured, 2=Free-form, 3=CoT) ---
+Counts: Structured(1)=16, Free-form(2)=13, CoT(3)=7
+Chi-square = 3.500, p = 0.1738
