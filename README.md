@@ -36,11 +36,11 @@ The experiments were executed on the **CSC Roihu** supercomputer using a single 
 * Accelerate (see `requirements.txt`)
 
 To install dependencies locally:
-```bash
+
 pip install -r requirements.txt
 
 
-How to Run
+## How to Run
 1. Automated Experiment (Phase 1)
 To run the full 40-bug pipeline using the local Qwen model:
 
@@ -52,8 +52,8 @@ To generate the statistical results (medians, Friedman tests, p-values) from the
 
 python3 analyze_survey.py
 
-Data Privacy Note
+## Data Privacy Note
 To ensure participant anonymity (as promised in the consent form), the raw Webropol .xlsx responses are not included in this repository. They are excluded via .gitignore. The statistical analysis script is provided for transparency and reproducibility.
 
-License
+# License
 This project is licensed for academic evaluation purposes only.
