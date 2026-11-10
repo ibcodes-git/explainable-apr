@@ -46,19 +46,19 @@ plt.close()
 # ==========================================
 # GRAPH 2: Likert Results (Medians with IQR error bars)
 # ==========================================
-# Medians based on your data
+
 medians = {
     'Understandability': [4.00, 4.00, 4.00],
     'Faithfulness': [4.50, 4.00, 4.00],
     'Trust': [3.50, 3.25, 3.50]
 }
-# Lower error (Median - Q1) from your data
+# Lower error (Median - Q1) 
 lower_errs = {
     'Understandability': [0.00, 0.50, 0.50],
     'Faithfulness': [0.50, 0.88, 0.50],
     'Trust': [0.88, 0.63, 0.50]
 }
-# Upper error (Q3 - Median) from your data
+# Upper error (Q3 - Median) 
 upper_errs = {
     'Understandability': [0.88, 0.50, 0.88],
     'Faithfulness': [0.00, 0.50, 0.50],
@@ -72,7 +72,6 @@ multiplier = 0
 
 for construct in medians.keys():
     offset = width * multiplier
-    # Use the pre-calculated lower and upper errors directly
     ax.bar(x + offset, medians[construct], width, label=construct, 
            yerr=[lower_errs[construct], upper_errs[construct]], capsize=5)
     multiplier += 1
